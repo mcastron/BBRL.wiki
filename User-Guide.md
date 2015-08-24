@@ -19,7 +19,7 @@ The exportation tool [[user_guide:tinybrl-export|BBRL-export]] requires `gnuplot
 Besides, the implementation of some agents comes from the source code developed by [A. Guez](http://tinyurl.com/nbk5bte) and can be found at [here](https://github.com/acguez/bamcp/).
 
 # Quick-start for dummies
-At this point, if you want to ensure everything is correctly installed, you can find a complete usage example [[user_guide:faq#3. Can you give a complete example?|here]].
+At this point, if you want to ensure everything is correctly installed, you can find a complete usage example [here](https://github.com/mcastron/BBRL/wiki/User-Guide-FAQ#complete_example).
 
 # Other topics
   * [[user_guide:tinybrl-dds|BBRL-DDS]]
