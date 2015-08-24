@@ -22,12 +22,11 @@ Besides, the implementation of some agents comes from the source code developed 
 At this point, if you want to ensure everything is correctly installed, you can find a complete usage example [here](https://github.com/mcastron/BBRL/wiki/FAQ-(User-Guide)#complete_example).
 
 # Other topics
-  * [**BBRL-DDS**](https://github.com/mcastron/BBRL/wiki/Run-Bayesian-RL-experiments), used for running bayesian RL experiments.
-  * [**BBRL-export**](https://github.com/mcastron/BBRL/wiki/Export-your-results), used for exporting your results.
-  * [**BBRL-zlib**](https://github.com/mcastron/BBRL/wiki/(Un)compress-your-data), used for compressing/uncompressing your data.
+  * [**Run Bayesian RL experiments**](https://github.com/mcastron/BBRL/wiki/Run-Bayesian-RL-experiments)
+  * [**Export your results**](https://github.com/mcastron/BBRL/wiki/Export-your-results)
+  * [**(Un)compress your data**](https://github.com/mcastron/BBRL/wiki/(Un)compress-your-data)
   * [**FAQ**](https://github.com/mcastron/BBRL/wiki/FAQ-(User-Guide))
 
-
-##### <a name="footnotes"></a>
+# <a name="footnotes"></a>
 <sub>1: If `zlib` is not present on the machine, a version of `zlib` is automatically compiled and linked to BBRL.</sub>  
 <sub>2: If it is not installed, you must add the flag `--no-pdf`.</sub>
