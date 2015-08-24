@@ -12,7 +12,7 @@ make
 ```
 
 ## Dependencies
-BBRL is based on `stl`, `POSIX`, `pthread` and `zlib`<sup name="text_1">[1](#footnote_1)</sup>.
+BBRL is based on `stl`, `POSIX`, `pthread` and `zlib`<sup>[1](#footnotes)</sup>.
 
 The exportation tool [[user_guide:tinybrl-export|BBRL-export]] requires `gnuplot` in order to produce graphs. It can also create a report file (Latex `.pdf`) with `mklatex` ((If it is not installed, you must add the flag `--no-pdf`.)).
 
@@ -27,4 +27,6 @@ At this point, if you want to ensure everything is correctly installed, you can 
   * [[user_guide:tinybrl-zlib|BBRL-zlib]]
   * [[user_guide:faq|FAQ]]
 
-<sub><a name="footnote_1">1</a>: If `zlib` is not present on the machine, a version of `zlib` is automatically compiled and linked to BBRL. [↩](#text_1)</sub>
+
+##### <a name="footnotes"></a>
+<sub>1: If `zlib` is not present on the machine, a version of `zlib` is automatically compiled and linked to BBRL.</sub>
