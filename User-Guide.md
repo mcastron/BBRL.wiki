@@ -14,9 +14,9 @@ make
 ## Dependencies
 BBRL is based on `stl`, `POSIX`, `pthread` and `zlib`<sup>[1](#footnotes)</sup>.
 
-The exportation tool [[user_guide:tinybrl-export|BBRL-export]] requires `gnuplot` in order to produce graphs. It can also create a report file (Latex `.pdf`) with `mklatex` ((If it is not installed, you must add the flag `--no-pdf`.)).
+The exportation tool [[user_guide:tinybrl-export|BBRL-export]] requires `gnuplot` in order to produce graphs. It can also create a report file (Latex `.pdf`) with `mklatex`<sup>[2](#footnotes)</sup>.
 
-Besides, the implementation of some agents comes from the source code developed by [A. Guez](http://www.cs.mcgill.ca/~aguez/) and can be found at [here](https://github.com/acguez/bamcp/).
+Besides, the implementation of some agents comes from the source code developed by [A. Guez](http://tinyurl.com/nbk5bte) and can be found at [here](https://github.com/acguez/bamcp/).
 
 # Quick-start for dummies
 At this point, if you want to ensure everything is correctly installed, you can find a complete usage example [[user_guide:faq#3. Can you give a complete example?|here]].
@@ -29,4 +29,5 @@ At this point, if you want to ensure everything is correctly installed, you can 
 
 
 ##### <a name="footnotes"></a>
-<sub>1: If `zlib` is not present on the machine, a version of `zlib` is automatically compiled and linked to BBRL.</sub>
+<sub>1: If `zlib` is not present on the machine, a version of `zlib` is automatically compiled and linked to BBRL.</sub>  
+<sub>2: If it is not installed, you must add the flag `--no-pdf`.</sub>
