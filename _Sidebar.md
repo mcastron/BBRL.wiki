@@ -3,7 +3,7 @@
 [**User Guide**](https://github.com/mcastron/BBRL/wiki/User-Guide)
   * [**Run experiments**](https://github.com/mcastron/BBRL/wiki/Run-experiments)
   * [**Export your results**](https://github.com/mcastron/BBRL/wiki/Export-your-results)
-  * [**(Un)compress your data**](https://github.com/mcastron/BBRL/wiki/(Un)compress-your-data)
+  * [**(De)compress your data**](https://github.com/mcastron/BBRL/wiki/(De)compress-your-data)
   * [**FAQ**](https://github.com/mcastron/BBRL/wiki/FAQ-(User-Guide))
 
 [**Developper Guide**]()
