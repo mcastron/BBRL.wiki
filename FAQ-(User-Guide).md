@@ -1,2 +1,2 @@
-# <a name="implemented_agents">Which agents are implemented?</a>
-# <a name="complete_example">Can you give a complete example?</a>
+# 1. Which agents are implemented?
+# 3. Can you give a complete example?
