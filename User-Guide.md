@@ -19,7 +19,7 @@ The exportation tool [`BBRL-export`](https://github.com/mcastron/BBRL/wiki/Expor
 Besides, the implementation of some agents comes from the source code developed by [A. Guez](http://tinyurl.com/nbk5bte) and can be found at [here](https://github.com/acguez/bamcp/).
 
 # Quick-start for dummies
-At this point, if you want to ensure everything is correctly installed, you can find a complete usage example [here](https://github.com/mcastron/BBRL/wiki/FAQ-(User-Guide)#complete_example).
+At this point, if you want to ensure everything is correctly installed, you can find a complete usage example [here](https://github.com/mcastron/BBRL/wiki/FAQ-(User-Guide)#3-can-you-give-a-complete-example).
 
 # Other topics
   * [**Run Bayesian RL experiments**](https://github.com/mcastron/BBRL/wiki/Run-Bayesian-RL-experiments)
