@@ -20,9 +20,9 @@ Let us use the Uniform Generalised Chain distribution as the **prior** distribut
 
 ## Step 0 - Create an MDP distribution
 
-We create the **Uniform Generalised Chain** distribution((this will be our **prior** distribution.)) and the **Generalised Chain** distribution((this will be our **test** distribution.)).
+We create the **Uniform Generalised Chain** distribution<sup>[7](#footnotes)</sup> and the **Generalised Chain** distribution<sup>[8](#footnotes)</sup>.
 
-<code>
+```bash
 ./BBRL-DDS --mdp_distrib_generation \
                --name "Uniform GChain distribution" \
                --short_name "UGC" \
@@ -62,12 +62,12 @@ We create the **Uniform Generalised Chain** distribution((this will be our **pri
                     2 0 0 0 10 \
                     2 0 0 0 10 \
                --output "data/distributions/nUGC-distrib.dat"
-</code>
+```
 
-Note: this distribution is already provided by BBRL in "data/distributions/UGC-distrib.dat".
+Note: this distribution is already provided by BBRL in `data/distributions/UGC-distrib.dat`.
 
 
-<code>
+```bash
 ./BBRL-DDS --mdp_distrib_generation \
                --name "GChain distribution" \
                --short_name "GC" \
@@ -107,18 +107,19 @@ Note: this distribution is already provided by BBRL in "data/distributions/UGC-d
                     2 0 0 0 10 \
                     2 0 0 0 10 \
                --output "data/distributions/nGC-distrib.dat"
-</code>
+```
 
-Note: this distribution is already provided by BBRL in "data/distributions/GC-distrib.dat".
+Note: this distribution is already provided by BBRL in `data/distributions/GC-distrib.dat`.
 
 ## Step 1 - Offline learning
 We will use two types of agents:
-  - An ''e''-Greedy agent: an agent taking random decisions with a probability of ''e'', and "best" decision else, with respect to a model updated whenever a transition is observed. The offline learning phase is used to compute an initial model as the mean model of the MDP distribution used to train it.
+  - An `e`-Greedy agent: an agent taking random decisions with a probability of `e`, and "best" decisions else, with respect to a model updated whenever a transition is observed. The offline learning phase is used to compute an initial model as the mean model of the MDP distribution used to train it.
   - A random agent: an agent taking random decisions.
 
-The ''e''-Greedy agents will be instantiated with ''e = 0.1, 0.25, 0.5''.
-<code>
-\# Random agent
+The `e`-Greedy agents will be instantiated with `e = 0.1, 0.25, 0.5`.
+
+```bash
+# Random agent
 ./BBRL-DDS --offline_learning \
                    --agent RandomAgent \
                    --mdp_distribution "DirMultiDistribution" \
@@ -145,16 +146,16 @@ The ''e''-Greedy agents will be instantiated with ''e = 0.1, 0.25, 0.5''.
                    --mdp_distribution "DirMultiDistribution" \
                         --mdp_distribution_file "data/distributions/nUGC-distrib.dat" \
                    --output "data/agents/egreedy_agent(0.5).dat"
-</code>
+```
 
 ## Step 2 - Create an experiment
 Now, let us create an experiment with:
-  * **50** MDPs drawn from "data/distributions/nGC-distrib.dat"
-  * **1** simulation per MDP
-  * A discount factor of **0.95**
-  * A horizon limit of **250**
+  * **50** MDPs drawn from `data/distributions/nGC-distrib.dat`.
+  * **1** simulation per MDP.
+  * A discount factor of **0.95**.
+  * A horizon limit of **250**.
 
-<code>
+```bash
 ./BBRL-DDS --new_experiment \
                    --name "GC Experiment" \
                    --mdp_distribution "DirMultiDistribution" \
@@ -163,13 +164,14 @@ Now, let us create an experiment with:
                    --discount_factor 0.95 --horizon_limit 250 \
                    --compress_output \
                    --output "data/experiments/nGC50-exp.dat"
-</code>
+```
 
-You can find more experiments [[:downloads#Experiments|here]].
+You can find more experiments in `data/experiments/`.
 
 ## Step 3 - Run an experiment
 Run the experiment for each agent.
-<code>
+
+```bash
 # Random agent
 ./BBRL-DDS --run_experiment \
                    --experiment \
@@ -209,12 +211,12 @@ Run the experiment for each agent.
                    --n_threads 1 --compress_output \
                    --output "data/results/nGC50-egreedy_agent(0.5).dat" \
                    --refresh_frequency 1 --backup_frequency 15
-</code>
+```
 
 ## Step 4 - Export your results
 Finally, we export the results in a Latex report.
 
-<code>
+```bash
 ./BBRL-export --agent RandomAgent \
                       --agent_file "data/agents/random_agent.dat" \
                  --experiment \
@@ -231,40 +233,42 @@ Finally, we export the results in a Latex report.
                       --agent_file "data/agents/egreedy_agent(0.5).dat" \
                  --experiment \
                       --experiment_file "data/results/nGC50-egreedy_agent(0.5).dat.zz" \
-</code>
+```
 
-# 4. I need to write thousands of commands! How do I do that? =====
+# 4. I need to write thousands of commands! How do I do that?
 In practice, BBRL’s first goal is to provide a nice analysis of different algorithms, helping you to decide which algorithm is the best to consider for a given experiment with respect to its performance and computation time. However, in case you want to test different values for each parameter, the number of commands you need to write and execute can increase very quickly.
 
-To this end, we wrote some scripts in [[http://www.lua.org/start.html|Lua]] which do it for you by completing some configuration files in ''scripts/lua_scripts/data/'':
-  * ''agents.lua'': Define your agents, their parameters, and the values to be tested.
-  * ''experiments_accurate.lua'': Define the experiments you want to conduct (prior distribution = test distribution).
-  * ''experiments_inaccurate.lua'': Define the experiments you want to conduct (prior distribution != test distribution).
-  * ''experiments_options.lua'': Define the general options of the experiments (backup frequency, ...).
-  * ''formula_sets.lua'': Define the formula sets you want to create (OPPS agents).
-  * ''gridComputing.lua'': Define the settings of your SLURM machine(s) ((SLURM is a system which is suited to run many jobs through a network of different machines. You should ensure that each cluster provides the same amount of power in order to have relevant results. See [[http://slurm.schedmd.com|here]] for more information.)).
+To this end, we wrote some scripts in [Lua](http://www.lua.org/start.html) which do it for you by completing some configuration files in `scripts/lua_scripts/data/`:
+  * `agents.lua`: Define your agents, their parameters, and the values to be tested.
+  * `experiments_accurate.lua`: Define the experiments you want to conduct (prior distribution = test distribution).
+  * `experiments_inaccurate.lua`: Define the experiments you want to conduct (prior distribution != test distribution).
+  * `experiments_options.lua`: Define the general options of the experiments (backup frequency, ...).
+  * `formula_sets.lua`: Define the formula sets you want to create (OPPS agents).
+  * `gridComputing.lua`: Define the settings of your SLURM machine(s)<sup>[9](#footnotes)</sup>.
 
 When each file has been completed correctly, you can launch the generation of the scripts as follows:
-<code>
+
+```bash
 cd BBRL/
 ./scripts/make_scripts.sh [<SLURM name>]
-</code>
+```
 
-You will get four different scripts in ''scripts/'':
-  * ''0-init.sh'': Create the experiment files, and create the formulas sets required by the OPPS agents.
-  * ''1-ol.sh'': Create the agents and train them on the prior distribution(s).
-  * ''2-re.sh'': Run all the experiments.
-  * ''3-export.sh'': Generate the LATEX reports.
+You will get four different scripts in `scripts/`:
+  * `0-init.sh`: Create the experiment files, and create the formulas sets required by the OPPS agents.
+  * `1-ol.sh`: Create the agents and train them on the prior distribution(s).
+  * `2-re.sh`: Run all the experiments.
+  * `3-export.sh`: Generate the LATEX reports.
 
 Simply run the four scripts to run your experiments:
-<code>
+
+```bash
 ./scripts/0-init.sh
 ./scripts/1-ol.sh
 ./scripts/2-re.sh
 ./scripts/3-export.sh
-</code>
+```
 
-For SLURM users, the scripts ''1-ol.sh'' and ''2-re.sh'' will generate many scripts in ''scripts/'' (one per job), and submit them directly. If a job is still running, or has already been done, the job will not be submitted again.
+For SLURM users, the scripts `1-ol.sh` and `2-re.sh` will generate many scripts in `scripts/` (one per job), and submit them directly. If a job is still running, or has already been done, the job will not be submitted again.
 
 # <a name="footnotes"></a>
 <sub>1: An agent which takes random decisions.</sub>  
@@ -272,4 +276,7 @@ For SLURM users, the scripts ''1-ol.sh'' and ''2-re.sh'' will generate many scri
 <sub>3: An agent which takes random decisions with a probability of `e`, and greedy decisions with respect to a model.</sub>  
 <sub>4: An agent which takes its decisions randomly, where the probability to draw an action is proportional to its estimated quality. The quality of an action is estimated by a model.</sub>  
 <sub>5: This agent does not support multi-threading. It has been developed by A. Guez. Feel free to visit his [website](http://www.cs.mcgill.ca/~aguez/) and [repository](https://github.com/acguez/bamcp) for more information.</sub>  
-<sub>6: This is an experimental algorithm, which generalises the approach used in [OPPS-DS](http://orbi.ulg.ac.be/handle/2268/127985) to continuous sets of strategies. We first define a set of continuous strategies which is parameterised by some values. Then, we define a function whose inputs are the parameters of a strategy, and whose output is the discounted sum of the returns observed when testing this strategy on an MDP drawn from the prior MDP distribution. Eventually, we use a function optimisation algorithm to optimise this function. Since the evaluations of this function are noisy (because the MDP is drawn randomly and the strategy is stochastic), we chose to use the [Sto-SOO algorithm](https://sequel.lille.inria.fr/Software/StoSOO).</sub>
+<sub>6: This is an experimental algorithm, which generalises the approach used in [OPPS-DS](http://orbi.ulg.ac.be/handle/2268/127985) to continuous sets of strategies. We first define a set of continuous strategies which is parameterised by some values. Then, we define a function whose inputs are the parameters of a strategy, and whose output is the discounted sum of the returns observed when testing this strategy on an MDP drawn from the prior MDP distribution. Eventually, we use a function optimisation algorithm to optimise this function. Since the evaluations of this function are noisy (because the MDP is drawn randomly and the strategy is stochastic), we chose to use the [Sto-SOO algorithm](https://sequel.lille.inria.fr/Software/StoSOO).</sub>  
+<sub>7: This will be our **prior** distribution.</sub>  
+<sub>8: This will be our **test** distribution.</sub>
+<sub>9: SLURM is a system which is suited to run many jobs through a network of different machines. You should ensure that each cluster provides the same amount of power in order to have relevant results. See [here](http://slurm.schedmd.com) for more information.</sub>
