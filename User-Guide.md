@@ -21,12 +21,6 @@ Besides, the implementation of some agents comes from the source code developed 
 # Quick-start for dummies
 At this point, if you want to ensure everything is correctly installed, you can find a complete usage example [here](https://github.com/mcastron/BBRL/wiki/FAQ-(User-Guide)#3-can-you-give-a-complete-example).
 
-# Other topics
-  * [**Run Bayesian RL experiments**](https://github.com/mcastron/BBRL/wiki/Run-Bayesian-RL-experiments)
-  * [**Export your results**](https://github.com/mcastron/BBRL/wiki/Export-your-results)
-  * [**(De)compress your data**](https://github.com/mcastron/BBRL/wiki/(De)compress-your-data)
-  * [**FAQ**](https://github.com/mcastron/BBRL/wiki/FAQ-(User-Guide))
-
 # <a name="footnotes"></a>
 <sub>1: If `zlib` is not present on the machine, a version of `zlib` is automatically compiled and linked to BBRL.</sub>  
 <sub>2: If it is not installed, you must add the flag `--no-pdf`.</sub>
