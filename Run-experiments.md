@@ -54,7 +54,7 @@ You can find a complete usage example [here](https://github.com/mcastron/BBRL/wi
 
 # Other uses
 ## Show help
-You can see the complete command-line options manual [here](https://github.com/mcastron/BBRL/blob/master/doc/command-line%20manual%20(TinyBRL-DDS).txt) or by using the `--help` command-line option:
+You can see the complete command-line options manual [here](https://github.com/mcastron/BBRL/blob/master/doc/command-line%20manual%20(BBRL-DDS).txt) or by using the `--help` command-line option:
 
 ```bash
 ./BBRL-DDS --help
