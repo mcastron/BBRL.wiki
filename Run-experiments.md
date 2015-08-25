@@ -112,14 +112,14 @@ On startup, `BBRL-DDS` will search for a backup file. If it succeeds in finding 
 We designed [OPPS-DS](http://orbi.ulg.ac.be/handle/2268/127985) to address discrete sets, and we designed OPPS-CS((see note at [[user_guide:faq#1. Which agents are implemented?|this page]] for more details.)) to address continuous sets.
 
 ### Discrete set
-In order to use [OPPS-DS](http://orbi.ulg.ac.be/handle/2268/127985), you will have to build a discrete set of `Agents`. In `BBRL-DDS`, this is achieved by:
+In order to use [OPPS-DS](http://orbi.ulg.ac.be/handle/2268/127985), you will have to build a discrete set of `Agent`s. In `BBRL-DDS`, this is achieved by:
   - Generating a set of small formulas((see [[user_guide:tinybrl-dds#Generate a set of formulas|this section]] for more details.)).
   - Defining, for each formula, a `FormulaAgent`.
 
-Consequently, in order to be able to define an `OPPSDSAgent`, you will have to provide a list of formulas. This way, the `OPPSDSAgent` will be able to build the corresponding set of `FormulaAgents`((`Agents` based on formulas.)).
+Consequently, in order to be able to define an `OPPSDSAgent`, you will have to provide a list of formulas. This way, the `OPPSDSAgent` will be able to build the corresponding set of `FormulaAgent`s((`Agent`s based on formulas.)).
 
 ### Continuous set
-In order to use OPPS-CS((see note at [[user_guide:faq#1. Which agents are implemented?|this page]] for more details.)), you will have to define a continuous set of `Agents`. To this end, we decided to represent a set of `Agents` by an `AgentFactory`. An `AgentFactory` is a black-box which, given a set of continuous parameters, returns the corresponding `Agent`. An `AgentFactory` represents a continuous set of `Agents` parameterised by some parameters.
+In order to use OPPS-CS((see note at [[user_guide:faq#1. Which agents are implemented?|this page]] for more details.)), you will have to define a continuous set of `Agents`. To this end, we decided to represent a set of `Agents` by an `AgentFactory`. An `AgentFactory` is a black-box which, given a set of continuous parameters, returns the corresponding `Agent`. An `AgentFactory` represents a continuous set of `Agent`s parameterised by some parameters.
 
 Therefore, you will need to specify which `AgentFactory` to use when defining an `OPPSCSAgent`.
 
