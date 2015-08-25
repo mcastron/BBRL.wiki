@@ -24,7 +24,7 @@ At this point, if you want to ensure everything is correctly installed, you can 
 # Other topics
   * [**Run Bayesian RL experiments**](https://github.com/mcastron/BBRL/wiki/Run-Bayesian-RL-experiments)
   * [**Export your results**](https://github.com/mcastron/BBRL/wiki/Export-your-results)
-  * [**(Un)compress your data**](https://github.com/mcastron/BBRL/wiki/(Un)compress-your-data)
+  * [**(De)compress your data**](https://github.com/mcastron/BBRL/wiki/(De)compress-your-data)
   * [**FAQ**](https://github.com/mcastron/BBRL/wiki/FAQ-(User-Guide))
 
 # <a name="footnotes"></a>
