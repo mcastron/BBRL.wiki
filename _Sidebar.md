@@ -6,7 +6,7 @@
   * [**(De)compress your data**](https://github.com/mcastron/BBRL/wiki/(De)compress-your-data)
   * [**FAQ**](https://github.com/mcastron/BBRL/wiki/FAQ-(User-Guide))
 
-[**Developper Guide**]()
+[**Developer Guide**](https://github.com/mcastron/BBRL/wiki/Developer-Guide)
   * [**API Documentation**]()
 
   * **Classes**
