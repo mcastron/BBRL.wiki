@@ -1,7 +1,7 @@
 BBRL is composed of three programs:
-  * [**BBRL-DDS**](https://github.com/mcastron/BBRL/wiki/Run-Bayesian-RL-experiments), used for running bayesian RL experiments.
+  * [**BBRL-DDS**](https://github.com/mcastron/BBRL/wiki/Run-experiments), used for running bayesian RL experiments.
   * [**BBRL-export**](https://github.com/mcastron/BBRL/wiki/Export-your-results), used for exporting your results.
-  * [**BBRL-zlib**](https://github.com/mcastron/BBRL/wiki/(Un)compress-your-data), used for compressing/uncompressing your data.
+  * [**BBRL-zlib**](https://github.com/mcastron/BBRL/wiki/(De)compress-your-data), used for compressing/uncompressing your data.
 
 # Compilation
 The compilation of the BBRL tools requires the installation of [CMake 2.6 or above](http://www.cmake.org), which allows you to create a Makefile. From the terminal, place yourself in the BBRL root directory and execute the following commands:
