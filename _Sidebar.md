@@ -14,7 +14,7 @@
     * [**IXXX classes**](https://github.com/mcastron/BBRL/wiki/IXXX-classes)
 
   * **Namespaces**
-    * [**xport namespace**]()
+    * [**xport namespace**](https://github.com/mcastron/BBRL/wiki/xport-namespace)
     * [**utils namespace**]()
     * [**rl_utils namespace**]()
     * [**dds namespace**]()
