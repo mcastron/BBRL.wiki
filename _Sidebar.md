@@ -15,7 +15,7 @@
 
   * **Namespaces**
     * [**xport namespace**](https://github.com/mcastron/BBRL/wiki/xport-namespace)
-    * [**utils namespace**]()
+    * [**utils namespace**](https://github.com/mcastron/BBRL/wiki/utils-namespace)
     * [**rl_utils namespace**]()
     * [**dds namespace**]()
 
