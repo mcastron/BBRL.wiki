@@ -1,7 +1,7 @@
 # 1. How do I implement my own agent?
 In order to help you in this task, we prepared two files:
-  * [XXXAgent.cpp]()
-  * [XXXAgent.h]()
+  * [XXXAgent.cpp](https://github.com/mcastron/BBRL/blob/master/templates/XXXAgent.cpp)
+  * [XXXAgent.h](https://github.com/mcastron/BBRL/blob/master/templates/XXXAgent.h)
 
 We will perform the appropriate modifications in BBRL in order to create a new agent for the BBRL library, which will be usable in [BBRL-DDS](https://github.com/mcastron/BBRL/wiki/Run-experiments) program as well.
 
