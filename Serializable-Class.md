@@ -59,10 +59,283 @@ class B : public A
 ```
 
 ## Step 3 - Overload `void serialize(...) const`
-See [this page](https://github.com/mcastron/BBRL/wiki/Overload-%60void-serialize(...)-const%60).
+This method is used to serialise an instance of class `B`.
+
+```cpp
+// in 'B.h'
+...
+class B : public A
+{
+     ...
+     virtual void serialize(std::ostream& os) const;
+     ...
+};
+```
+
+```cpp
+// in 'B.cpp'
+...
+void B::serialize(ostream& os) const
+{
+     A::serialize(os);
+	
+	
+     os << B::toString() << "\n";
+     os << n << "\n";
+	
+     /* insert your variables in 'os' here */
+}
+...
+```
+
+where `n` is the number of parameters to store.
+
+We present to you different schemes to help you to store your data in `os`.
+
+### Storing a `bool`
+
+```cpp
+bool b = ...;
+os << (b ? 1 : 0) << "\n";
+```
+
+### Storing an `int`
+
+```cpp
+int a = ...;
+os << a << "\n";
+```
+
+### Storing a `double`
+
+```cpp
+double f = ...;
+os << f << "\n";
+```
+
+### Storing a `string`
+
+```cpp
+string str = ...;
+os << str << "\n";
+```
+
+### Storing a `vector<T>`
+
+```cpp
+vector<T> v = ...;
+os << v.size() << "\n";
+for (unsigned int i = 0; i < v.size(); ++i) { /* store v[i] in 'os' */ }
+```
+
+### Storing a `X*`
+Class `X` must inherit from class `Serializable` or a class derived from it.
+
+```cpp
+X* x = ...;
+
+if (!x) { os << 0 << "\n"; }
+else
+{
+     os << 1 << "\n";
+
+     stringstream sstr;
+     x->serialize(sstr);
+
+     os << sstr.str().length() << "\n";
+     copy(istreambuf_iterator<char>(sstr),
+          istreambuf_iterator<char>(),
+          ostreambuf_iterator<char>(os));
+}
+```
 
 ## Step 4 - Overload `void deserialize(...)`
-See [this page](https://github.com/mcastron/BBRL/wiki/Overload-%60deserialize(...)%60).
+This method is used to deserialise an instance of class `B` from a file.
+
+```cpp
+// in 'B.h'
+...
+class B : public A
+{
+     ...
+     virtual void deserialize(std::istream& is)
+                         throw (SerializableException);
+     ...
+};
+```
+
+```cpp
+// in 'B.cpp'
+...
+void B::deserialize(istream& is) throw (SerializableException)
+{
+     B::deserialize(is);
+     
+     string tmp; // used to call 'getline(...)'
+	
+	
+     // Class name check
+     if (!getline(is, tmp)) { throwEOFMsg("class name"); }
+     string className = tmp;
+     if (className != B::toString())
+     {
+          string msg = "Error with 'class name'.\n";
+          throw SerializableException(msg);
+     }
+	
+	
+     // Number of parameters
+     if (!getline(is, tmp)) { throwEOFMsg("number of parameters"); }
+     int n = atoi(tmp.c_str());
+
+     int i = 0; // used to retain the number of parameters read
+     
+     
+     /* retrieve your variables from 'is' here */
+     
+     
+     // Number of parameters check
+     if (n != i)
+     {
+          string msg = "Error with 'number of parameters'.\n";
+          throw SerializableException(msg);
+     }
+
+
+     // Check integrity (if 'checkIntegrity()' is implemented)
+     #ifndef NDEBUG
+     checkIntegrity();
+     #endif
+}
+...
+```
+At this point, we ensured that the file represented by `is` is a file representing an object of class `B`. We also retrieved `n`, which is the number of parameters to be read. Variable `i` is used to retain the number of variables that has been read.
+
+This function throws a `SerializableException` whenever an error occurred. Besides, we implemented the method `static void throwEOFMsg(...)` in `Serializable` class. This method throws an exception and notifies the user that an error has occurred when reading the specified variable.
+
+We present to you different schemes to help you retrieve your data in `os`.
+### Retrieving a `bool`
+
+```cpp
+if (!getline(is, tmp)) { throwEOFMsg("b"); }
+bool b = (atoi(tmp.c_str()) != 0);
+++i;
+```
+
+### Retrieving an `int`
+
+```cpp
+if (!getline(is, tmp)) { throwEOFMsg("a"); }
+int a = atoi(tmp.c_str());
+++i;
+```
+
+### Retrieving a `double`
+
+```cpp
+if (!getline(is, tmp)) { throwEOFMsg("f"); }
+double f = atof(tmp.c_str());
+++i;
+```
+
+### Retrieving a `string`
+
+```cpp
+string str;
+if (!getline(is, str)) { throwEOFMsg("str"); }
+++i;
+```
+
+### Retrieving a `vector<T>`
+
+```cpp
+if (!getline(is, tmp)) { throwEOFMsg("v"); }
+int vSize = atoi(tmp.c_str());
+
+vector<T> v;
+for (unsigned int i = 0; i < vSize; ++i)
+{
+     if (!getline(is, tmp)) { throwEOFMsg("v"); }
+     T vi = ... // retrieve 'v[i]'
+     v.push_back(vi);
+}
+++i;
+```
+
+### Retrieving a 'X*'
+Class `X` must inherit from class `Serializable` or a class derived from it.
+
+```cpp
+if (!getline(is, tmp)) { throwEOFMsg("x"); }
+int hasX = (atoi(tmp.c_str()) != 0);
+
+X* x;
+if (!hasX) { x = 0; }
+else
+{
+     if (!getline(is, tmp)) { throwEOFMsg("x"); }
+     unsigned int sstrLength = atoi(tmp.c_str());
+
+     stringstream sstr;
+     tmp.resize(sstrLength);
+     is.read(&tmp[0], sstrLength);
+     sstr << tmp;
+
+     x = dynamic_cast<X*>(Serializable::createInstance<X>(sstr));
+}
+++i;
+```
+
+This code is correct if, and only if, class `X` is a concrete class.
+
+If class `X` is abstract, you need to add a few modifications. For example, imagine that class `Y` is a concrete class derived from `X`. The file `is` stores an object of class `Y`, but class `B` stores a pointer to an object of class `X`.
+
+```cpp
+// in 'Y.h'
+...
+class Y : public X { ... };
+```
+
+```cpp
+// in 'B.h'
+...
+class B : public A
+{
+     ...
+     X* x; // stores an instance of class 'Y'
+};
+```
+
+First, you will need to retain the base class of Variable `x` to be class `Y`. To this end, when serialising an instance of `B`, you will need to store a string representing the base class of `X`.
+
+```cpp
+string xClassStr = x->getClassName();
+```
+Finally, when retrieving `x` from file `is`, you will call a non-templated version of `createInstance(...)`.
+
+```cpp
+if (!getline(is, tmp)) { throwEOFMsg("x"); }
+int hasX = (atoi(tmp.c_str()) != 0);
+
+X* x;
+if (!hasX) { x = 0; }
+else
+{
+     if (!getline(is, tmp)) { throwEOFMsg("x"); }
+     unsigned int sstrLength = atoi(tmp.c_str());
+
+     stringstream sstr;
+     tmp.resize(sstrLength);
+     is.read(&tmp[0], sstrLength);
+     sstr << tmp;
+
+     //x = dynamic_cast<X*>(Serializable::createInstance<X>(sstr));       // class 'X' is concrete
+     x = dynamic_cast<X*>(Serializable::createInstance(xClassStr, sstr)); // class 'X' is abstract
+}
+++i;
+```
+
+In order to be able to call the non-templated version of `createInstance(...)`, `Serializable::checkIn(...)` must have been called previously for class `X` (see this [[developer_guide:serializable_class#(optional) Step 5 - Call `Serializable::checkIn(...)` method before using class `B`|section]] for more details).
 
 ## (optional) Step 5 - Call `Serializable::checkIn(...)` method before using class `B`
 This step is necessary if you need to call the non-templated version of `createInstance(…)`.
