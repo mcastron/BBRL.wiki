@@ -1,17 +1,12 @@
 Those classes provide a very generic interface for the common components in Bayesian reinforcement learning.
+ * **IAgent class**, defines an interface for an agent.
+ * **IMDP class**, defines an interface for an MDP.
+ * **IMDPDistribution class**, defines an interface for a MDP distribution.
+ * **IExperiment class**, defines an interface for an experiment.
+
 All `IXXX` classes are derived from class `Serializable`.
 
-# IAgent class
-Defines an interface for an agent.
-
-# IMDP class
-Defines an interface for an MDP.
-
-# IMDPDistribution class
-Defines an interface for a MDP distribution.
-
-# IExperiment class
-Defines an interface for an experiment.
+# IExperiment class in details
 It is a template defining a generic way to perform an experiment. It has been designed to be applicable in many configurations (e.g.: continuous state/action space, multiple rewards, ...).
 
 An experiment can be seen as a set of samples to be tested. Testing a sample aims to run a certain agent on a certain MDP over a certain number of trajectories. Every single trajectory is stored. In the future, we want to develop specific tools to analyse those trajectories and learn more about the agents' behaviour.
