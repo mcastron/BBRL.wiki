@@ -59,10 +59,10 @@ class B : public A
 ```
 
 ## Step 3 - Overload `void serialize(...) const`
-See [[developer_guide:serializable_class:serialize|this page]].
+See [this page](https://github.com/mcastron/BBRL/wiki/Overload-%60void-serialize(...)-const%60).
 
 ## Step 4 - Overload `void deserialize(...)`
-See [[developer_guide:serializable_class:deserialize|this page]].
+See [this page](https://github.com/mcastron/BBRL/wiki/Overload-%60deserialize(...)%60).
 
 ## (optional) Step 5 - Call `Serializable::checkIn(...)` method before using class `B`
 This step is necessary if you need to call the non-templated version of `createInstance(…)`.
