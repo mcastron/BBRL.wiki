@@ -7,7 +7,7 @@
   * [**FAQ**](https://github.com/mcastron/BBRL/wiki/FAQ-(User-Guide))
 
 [**Developer Guide**](https://github.com/mcastron/BBRL/wiki/Developer-Guide)
-  * [**API Documentation**]()
+  * [**API Documentation**](https://github.com/mcastron/BBRL/wiki/API-Documentation)
 
   * **Classes**
     * [**Serializable class**]()
