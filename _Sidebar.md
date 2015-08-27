@@ -10,7 +10,7 @@
   * [**API Documentation**](https://github.com/mcastron/BBRL/wiki/API-Documentation)
 
   * **Classes**
-    * [**Serializable class**]()
+    * [**Serializable class**](https://github.com/mcastron/BBRL/wiki/Serializable-Class)
     * [**IXXX classes**]()
 
   * **Namespaces**
