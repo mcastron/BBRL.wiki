@@ -13,7 +13,7 @@
   * Offline Prior-based Policy Search for Continuous Spaces (OPPS-CS)<sup>[6](#footnotes)</sup>
 
 # 2. Where can I find new experiments?
-All experiments are provided in `data/experiments/`.
+We provided several distributions in `data/distributions/`. You can build new experiments by following [those instructions](https://github.com/mcastron/BBRL/wiki/Run-experiments#step-2---create-an-experiment).
 
 # 3. Can you give a complete example?
 Let us use the Uniform Generalised Chain distribution as the **prior** distribution (for training our agents offline) and the Generalised Chain distribution as the **test** distribution (for defining the experiment to use to compare the agents).
