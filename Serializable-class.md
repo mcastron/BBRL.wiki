@@ -335,7 +335,7 @@ else
 ++i;
 ```
 
-In order to be able to call the non-templated version of `createInstance(...)`, `Serializable::checkIn(...)` must have been called previously for class `X` (see this [[developer_guide:serializable_class#(optional) Step 5 - Call `Serializable::checkIn(...)` method before using class `B`|section]] for more details).
+In order to be able to call the non-templated version of `createInstance(...)`, `Serializable::checkIn(...)` must have been called previously for class `X` (see the nest section for more details).
 
 ## (optional) Step 5 - Call `Serializable::checkIn(...)` method before using class `B`
 This step is necessary if you need to call the non-templated version of `createInstance(…)`.
