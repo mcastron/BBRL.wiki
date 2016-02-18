@@ -12,9 +12,9 @@ make
 ```
 
 ## Dependencies
-BBRL is based on `stl`, `POSIX`, `pthread` and `zlib`<sup>[1](#footnotes)</sup>.
+BBRL is based on `stl`, `POSIX`, `pthread`, `zlib`<sup>[1](#footnotes)</sup> and `fann`<sup>[2](#footnotes)</sup>.
 
-The exportation tool [`BBRL-export`](https://github.com/mcastron/BBRL/wiki/Export-your-results) requires `gnuplot` in order to produce graphs. It can also create a report file (Latex `.pdf`) with `mklatex`<sup>[2](#footnotes)</sup>.
+The exportation tool [`BBRL-export`](https://github.com/mcastron/BBRL/wiki/Export-your-results) requires `gnuplot` in order to produce graphs. It can also create a report file (Latex `.pdf`) with `mklatex`<sup>[3](#footnotes)</sup>.
 
 Besides, the implementation of some agents comes from the source code developed by [A. Guez](http://tinyurl.com/nbk5bte) and can be found at [here](https://github.com/acguez/bamcp/).
 
@@ -22,5 +22,6 @@ Besides, the implementation of some agents comes from the source code developed 
 At this point, if you want to ensure everything is correctly installed, you can find a complete usage example [here](https://github.com/mcastron/BBRL/wiki/FAQ-(User-Guide)#3-can-you-give-a-complete-example).
 
 # <a name="footnotes"></a>
-<sub>1: If `zlib` is not present on the machine, a version of `zlib` is automatically compiled and linked to BBRL.</sub>  
-<sub>2: If it is not installed, you must add the flag `--no-pdf`.</sub>
+<sub>1: If `zlib` is not present on the machine, a version of `zlib` is automatically compiled and linked to BBRL.</sub>
+<sub>2: A customized version of `fann` is automatically compiled and linked to BBRL (modified from version 2.2.0).</sub> 
+<sub>3: If it is not installed, you must add the flag `--no-pdf`.</sub>
