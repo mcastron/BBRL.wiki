@@ -157,6 +157,8 @@ If you want to use the ANN-BRL<sup>[2](#footnotes)</sup> algorithm in `BBRL-DDS`
                    --output "out_sl_samples.dat"             
 ```
 
+The output file `out_sl_samples.dat ` represents the set of Supervised Learning samples generated.
+
 # <a name="footnotes"></a>
 <sub>1: The number of simulations per MDP, the discount factor and the horizon limit.</sub>  
 <sub>2: See note at [this page](https://github.com/mcastron/BBRL/wiki/FAQ-(User-Guide)#1-which-agents-are-implemented) for more details.</sub>  
