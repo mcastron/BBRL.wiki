@@ -3,7 +3,7 @@
   * An optimal agent<sup>[2](#footnotes)</sup>
   * e-Agent<sup>[3](#footnotes)</sup>
   * e-Greedy<sup>[4](#footnotes)</sup>
-  * Soft max<sup>[5](#footnotes)</sup>.
+  * Soft max<sup>[5](#footnotes)</sup>
   * [VDBE e-Greedy](http://www.tokic.com/www/tkicm/publikationen/papers/AdaptiveEpsilonGreedyExploration.pdf)
   * [Formula-based agent](http://orbi.ulg.ac.be/handle/2268/127985)
   * [Bayes-Adaptive Monte-Carlo Planning (BAMCP)](http://www.cs.mcgill.ca/~aguez/files/guez_nips2012.pdf)<sup>[6](#footnotes)</sup>
