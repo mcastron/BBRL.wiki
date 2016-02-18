@@ -280,7 +280,7 @@ For SLURM users, the scripts `1-ol.sh` and `2-re.sh` will generate many scripts 
 <sub>5: An agent which makes its decisions randomly, where the probability to draw an action is proportional to its estimated quality. The quality of an action is estimated by a model.</sub>  
 <sub>6: This agent does not support multi-threading. It has been developed by A. Guez. Feel free to visit his [website](http://www.cs.mcgill.ca/~aguez/) and [repository](https://github.com/acguez/bamcp) for more information.</sub>  
 <sub>7: This is an experimental algorithm, which generalises the approach used in [OPPS-DS](http://orbi.ulg.ac.be/handle/2268/127985) to continuous sets of strategies. We first define a set of continuous strategies which is parameterised by some values. Then, we define a function whose inputs are the parameters of a strategy, and whose output is the discounted sum of the returns observed when testing this strategy on an MDP drawn from the prior MDP distribution. Eventually, we use a function optimisation algorithm to optimise this function. Since the evaluations of this function are noisy (because the MDP is drawn randomly and the strategy is stochastic), we chose to use the [Sto-SOO algorithm](https://sequel.lille.inria.fr/Software/StoSOO).</sub>  
-<sub>8: 
+<sub>8: An agent which trains an Artificial Neural Networks for taking decisions in MDPs.
 <sub>9: This will be our **prior** distribution.</sub>  
 <sub>10: This will be our **test** distribution.</sub>  
 <sub>11: SLURM is a system which is suited to run many jobs through a network of different machines. You should ensure that each cluster provides the same amount of power in order to have relevant results. See [here](http://slurm.schedmd.com) for more information.</sub>
