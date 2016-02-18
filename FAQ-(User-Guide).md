@@ -275,7 +275,7 @@ For SLURM users, the scripts `1-ol.sh` and `2-re.sh` will generate many scripts 
 # <a name="footnotes"></a>
 <sub>1: An agent which makes random decisions.</sub>  
 <sub>2: An agent which knows the transition function used by the actual MDP. If you want to test this agent, your experiment must be created without the `--safe_simulations` flag.</sub>  
-<sub>3: An agent which makes random decisions with a probability of `e`, and which follows the policy of another agent else.</sub>  
+<sub>3: An agent which makes random decisions with a probability of `e`, and follows the policy of another agent else.</sub>  
 <sub>4: An agent which makes random decisions with a probability of `e`, and greedy decisions with respect to a model else.</sub>  
 <sub>5: An agent which makes its decisions randomly, where the probability to draw an action is proportional to its estimated quality. The quality of an action is estimated by a model.</sub>  
 <sub>6: This agent does not support multi-threading. It has been developed by A. Guez. Feel free to visit his [website](http://www.cs.mcgill.ca/~aguez/) and [repository](https://github.com/acguez/bamcp) for more information.</sub>  
