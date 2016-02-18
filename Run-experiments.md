@@ -138,7 +138,13 @@ If you want to use the [OPPS-DS](http://orbi.ulg.ac.be/handle/2268/127985) algor
 The output file `out_formulas.dat` represents the set of formulas generated. The `--reduce` option is optional but strongly recommended. In short, without the reduction phase, a set of formulas contains a large number of equivalent formulas, which will penalise strongly the latter offline learning phase.
 
 ## ANN-BRL
-TODO
+ANN-BRL<sup>[2](#footnotes)</sup> is an algorithm whose goal is to train an Artificial Neural Networks for Bayesian Reinforcement Learning. During the offline phase, this algorithm will exploit the prior MDP distribution in order to many simulations and inferred Supervised Learning samples. An ANN is then trained on those samples.
+
+In order to use ANN-BRL<sup>[2](#footnotes)</sup>, you will have to perform simulations and generated the corresponding Supervised Learning samples<sup>[5](#footnotes)</sup>.
+
+Consequently, in order to be able to define an `ANNAgent`, you will have to provide a set of Supervised Learning samples. This way, the `ANNAgent ` will be able to train an ANN.
+
+Everything is detailed in the command-line manual (or [here](https://github.com/mcastron/BBRL/blob/master/doc/command-line%20manual%20(BBRL-DDS).txt)).
 
 ### Generate Supervised Learning samples
 TODO
@@ -147,4 +153,5 @@ TODO
 <sub>1: The number of simulations per MDP, the discount factor and the horizon limit.</sub>  
 <sub>2: See note at [this page](https://github.com/mcastron/BBRL/wiki/FAQ-(User-Guide)#1-which-agents-are-implemented) for more details.</sub>  
 <sub>3: See [this section](https://github.com/mcastron/BBRL/wiki/Run-experiments#generate-a-set-of-formulas) for more details.</sub>  
-<sub>4: `Agents` based on formulas.</sub>
+<sub>4: `Agents` based on formulas.</sub>    
+<sub>5: See [this section](link) for more details.</sub>
