@@ -125,13 +125,7 @@ Therefore, you will need to specify which `AgentFactory` to use when defining an
 
 Everything is detailed in the command-line manual (or [here](https://github.com/mcastron/BBRL/blob/master/doc/command-line%20manual%20(BBRL-DDS).txt)).
 
-## ANN-BRL
-TODO
-
-## Generate Supervised Learning samples
-TODO
-
-## Generate a set of formulas
+### Generate a set of formulas
 If you want to use the [OPPS-DS](http://orbi.ulg.ac.be/handle/2268/127985) algorithm in `BBRL-DDS`, you will need to generate a set of formulas before running the offline learning phase. This is achieved by the following command-line options:
 
 ```bash
@@ -142,6 +136,12 @@ If you want to use the [OPPS-DS](http://orbi.ulg.ac.be/handle/2268/127985) algor
 ```
 
 The output file `out_formulas.dat` represents the set of formulas generated. The `--reduce` option is optional but strongly recommended. In short, without the reduction phase, a set of formulas contains a large number of equivalent formulas, which will penalise strongly the latter offline learning phase.
+
+## ANN-BRL
+TODO
+
+### Generate Supervised Learning samples
+TODO
 
 # <a name="footnotes"></a>
 <sub>1: The number of simulations per MDP, the discount factor and the horizon limit.</sub>  
