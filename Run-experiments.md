@@ -79,6 +79,7 @@ The reward function associates a reward to each transition, either constant or s
                    --reward_variances [...] \
                    --output "out_distribution.dat"
 ```
+
 ## Compress your data
 By adding the `--compress_output` flag, you can compress the output file. For example, if you call your output file `out.dat`, by adding this flag, `BBRL-DDS` will create the file `out.dat.zz` instead, which is a compressed version of `out.dat`.
 
@@ -105,7 +106,6 @@ On startup, `BBRL-DDS` will search for a backup file. If it succeeds in finding 
                    --output "out_results.dat" \
                    --refresh_frequency [...] --backup_frequency [...]
 ```
-
 ## OPPS-DS and OPPS-CS
 [OPPS-DS](http://orbi.ulg.ac.be/handle/2268/127985) and OPPS-CS<sup>[2](#footnotes)</sup> are two algorithms whose goal is to select an `Agent` in a set. During the offline phase, those algorithms will exploit the prior MDP distribution in order to find, in a given set, the `Agent` that behaves at best in average.
 
@@ -124,6 +124,13 @@ In order to use OPPS-CS<sup>[2](#footnotes)</sup>, you will have to define a con
 Therefore, you will need to specify which `AgentFactory` to use when defining an `OPPSCSAgent`.
 
 Everything is detailed in the command-line manual (or [here](https://github.com/mcastron/BBRL/blob/master/doc/command-line%20manual%20(BBRL-DDS).txt)).
+
+## ANN-BRL
+TODO
+
+## Generate Supervised Learning samples
+TODO
+
 ## Generate a set of formulas
 If you want to use the [OPPS-DS](http://orbi.ulg.ac.be/handle/2268/127985) algorithm in `BBRL-DDS`, you will need to generate a set of formulas before running the offline learning phase. This is achieved by the following command-line options:
 
