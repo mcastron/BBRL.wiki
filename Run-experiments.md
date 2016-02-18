@@ -154,4 +154,4 @@ TODO
 <sub>2: See note at [this page](https://github.com/mcastron/BBRL/wiki/FAQ-(User-Guide)#1-which-agents-are-implemented) for more details.</sub>  
 <sub>3: See [this section](https://github.com/mcastron/BBRL/wiki/Run-experiments#generate-a-set-of-formulas) for more details.</sub>  
 <sub>4: `Agents` based on formulas.</sub>    
-<sub>5: See [this section](link) for more details.</sub>
+<sub>5: See [this section](https://github.com/mcastron/BBRL/wiki/Run-experiments#generate-supervised-learning-samples) for more details.</sub>
