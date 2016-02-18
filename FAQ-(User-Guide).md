@@ -1,12 +1,12 @@
 # 1. Which agents are implemented?
-  * A random agent<sup>[1](#footnotes)</sup>.
-  * An optimal agent<sup>[2](#footnotes)</sup>.
-  * e-Agent<sup>[3](#footnotes)</sup>.
-  * e-Greedy<sup>[4](#footnotes)</sup>.
+  * A random agent<sup>[1](#footnotes)</sup>
+  * An optimal agent<sup>[2](#footnotes)</sup>
+  * e-Agent<sup>[3](#footnotes)</sup>
+  * e-Greedy<sup>[4](#footnotes)</sup>
   * Soft max<sup>[5](#footnotes)</sup>.
-  * [VDBE e-Greedy](http://www.tokic.com/www/tokicm/publikationen/papers/AdaptiveEpsilonGreedyExploration.pdf)
+  * [VDBE e-Greedy](http://www.tokic.com/www/tkicm/publikationen/papers/AdaptiveEpsilonGreedyExploration.pdf)
   * [Formula-based agent](http://orbi.ulg.ac.be/handle/2268/127985)
-  * [Bayes-Adaptive Monte-Carlo Planning (BAMCP)](http://www.cs.mcgill.ca/~aguez/files/guez_nips2012.pdf)<sup>[6](#footnotes)</sup>.
+  * [Bayes-Adaptive Monte-Carlo Planning (BAMCP)](http://www.cs.mcgill.ca/~aguez/files/guez_nips2012.pdf)<sup>[6](#footnotes)</sup>
   * [Bayesian Forward Search Sparse Sampling (BFSSS or BFS3)](http://icaps11.icaps-conference.org/proceedings/mcts/asmuth-littman.pdf)<sup>[6](#footnotes)</sup>
   * [Smarter Best Of Sampled Set (SBOSS)](http://www.cs.mcgill.ca/~pcastr/castro_342.pdf)<sup>[6](#footnotes)</sup>
   * [Bayesian Exploration Bonus (BEB)](http://ai.stanford.edu/~ang/papers/icml09-NearBayesianExplorationPolynomialTime-full.pdf)<sup>[6](#footnotes)</sup>
