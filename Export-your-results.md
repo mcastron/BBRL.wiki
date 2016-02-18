@@ -18,6 +18,30 @@ A Latex report is generated in the process (`.pdf` file will be built automatica
                       --experiment_file [...] \
 ```
 
+It is also possible to list all agent fils and experiments files in two separated files. This option has been added not to be limited by the maximal number of parameters allowed for a single command.
+
+For example, a file 'export-agent_files.txt' listing the list of agent files follows this structure:
+```
+<Agent class name>
+<path to agent file>
+<Agent class name>
+<path to agent file>
+...
+```
+
+For example, a file 'export-exp_files.txt' listing the list of experiment files follows this structure:
+```
+<path to experiment file>
+<path to experiment file>
+...
+```
+
+In this case, the export command becomes:
+```bash
+./BBRL-export --agent_files "export-agent_files.txt" \
+              --experiment_files "export-exp_files.txt"
+```
+
 # Requirements
   * `gnuplot` must be installed for generating the graphs.
   * `mklatex` must be installed for generating the `.pdf` report<sup>[1](#footnotes)</sup>.
