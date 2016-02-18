@@ -1,16 +1,18 @@
 # 1. Which agents are implemented?
   * A random agent<sup>[1](#footnotes)</sup>.
   * An optimal agent<sup>[2](#footnotes)</sup>.
-  * e-Greedy<sup>[3](#footnotes)</sup>.
-  * Soft max<sup>[4](#footnotes)</sup>.
+  * e-Agent<sup>[3](#footnotes)</sup>.
+  * e-Greedy<sup>[4](#footnotes)</sup>.
+  * Soft max<sup>[5](#footnotes)</sup>.
   * [VDBE e-Greedy](http://www.tokic.com/www/tokicm/publikationen/papers/AdaptiveEpsilonGreedyExploration.pdf)
   * [Formula-based agent](http://orbi.ulg.ac.be/handle/2268/127985)
-  * [Bayes-Adaptive Monte-Carlo Planning (BAMCP)](http://www.cs.mcgill.ca/~aguez/files/guez_nips2012.pdf)<sup>[5](#footnotes)</sup>.
-  * [Bayesian Forward Search Sparse Sampling (BFSSS or BFS3)](http://icaps11.icaps-conference.org/proceedings/mcts/asmuth-littman.pdf)<sup>[5](#footnotes)</sup>
-  * [Smarter Best Of Sampled Set (SBOSS)](http://www.cs.mcgill.ca/~pcastr/castro_342.pdf)<sup>[5](#footnotes)</sup>
-  * [Bayesian Exploration Bonus (BEB)](http://ai.stanford.edu/~ang/papers/icml09-NearBayesianExplorationPolynomialTime-full.pdf)<sup>[5](#footnotes)</sup>
+  * [Bayes-Adaptive Monte-Carlo Planning (BAMCP)](http://www.cs.mcgill.ca/~aguez/files/guez_nips2012.pdf)<sup>[6](#footnotes)</sup>.
+  * [Bayesian Forward Search Sparse Sampling (BFSSS or BFS3)](http://icaps11.icaps-conference.org/proceedings/mcts/asmuth-littman.pdf)<sup>[6](#footnotes)</sup>
+  * [Smarter Best Of Sampled Set (SBOSS)](http://www.cs.mcgill.ca/~pcastr/castro_342.pdf)<sup>[6](#footnotes)</sup>
+  * [Bayesian Exploration Bonus (BEB)](http://ai.stanford.edu/~ang/papers/icml09-NearBayesianExplorationPolynomialTime-full.pdf)<sup>[6](#footnotes)</sup>
   * [Offline Prior-based Policy Search for Discrete Spaces (OPPS-DS)](http://orbi.ulg.ac.be/handle/2268/127985)
-  * Offline Prior-based Policy Search for Continuous Spaces (OPPS-CS)<sup>[6](#footnotes)</sup>
+  * Offline Prior-based Policy Search for Continuous Spaces (OPPS-CS)<sup>[7](#footnotes)</sup>
+  * Artifical Neural Networks for Bayesian Reinforcement Learning (ANN-BRL)<sup>[8](#footnotes)</sup>
 
 # 2. Where can I find new experiments?
 We provided several distributions in `data/distributions/`. You can build new experiments by following [those instructions](https://github.com/mcastron/BBRL/wiki/Run-experiments#step-2---create-an-experiment).
@@ -20,7 +22,7 @@ Let us use the Uniform Generalised Chain distribution as the **prior** distribut
 
 ## Step 0 - Create an MDP distribution
 
-We create the **Uniform Generalised Chain** distribution<sup>[7](#footnotes)</sup> and the **Generalised Chain** distribution<sup>[8](#footnotes)</sup>.
+We create the **Uniform Generalised Chain** distribution<sup>[9](#footnotes)</sup> and the **Generalised Chain** distribution<sup>[10](#footnotes)</sup>.
 
 ```bash
 ./BBRL-DDS --mdp_distrib_generation \
@@ -244,7 +246,7 @@ To this end, we wrote some scripts in [Lua](http://www.lua.org/start.html) which
   * `experiments_inaccurate.lua`: Define the experiments you want to conduct (prior distribution != test distribution).
   * `experiments_options.lua`: Define the general options of the experiments (backup frequency, ...).
   * `formula_sets.lua`: Define the formula sets you want to create (OPPS agents).
-  * `gridComputing.lua`: Define the settings of your SLURM machine(s)<sup>[9](#footnotes)</sup>.
+  * `gridComputing.lua`: Define the settings of your SLURM machine(s)<sup>[11](#footnotes)</sup>.
 
 When each file has been completed correctly, you can launch the generation of the scripts as follows:
 
@@ -271,12 +273,14 @@ Simply run the four scripts to run your experiments:
 For SLURM users, the scripts `1-ol.sh` and `2-re.sh` will generate many scripts in `scripts/` (one per job), and submit them directly. If a job is still running, or has already been done, the job will not be submitted again.
 
 # <a name="footnotes"></a>
-<sub>1: An agent which takes random decisions.</sub>  
+<sub>1: An agent which makes random decisions.</sub>  
 <sub>2: An agent which knows the transition function used by the actual MDP. If you want to test this agent, your experiment must be created without the `--safe_simulations` flag.</sub>  
-<sub>3: An agent which takes random decisions with a probability of `e`, and greedy decisions with respect to a model.</sub>  
-<sub>4: An agent which takes its decisions randomly, where the probability to draw an action is proportional to its estimated quality. The quality of an action is estimated by a model.</sub>  
-<sub>5: This agent does not support multi-threading. It has been developed by A. Guez. Feel free to visit his [website](http://www.cs.mcgill.ca/~aguez/) and [repository](https://github.com/acguez/bamcp) for more information.</sub>  
-<sub>6: This is an experimental algorithm, which generalises the approach used in [OPPS-DS](http://orbi.ulg.ac.be/handle/2268/127985) to continuous sets of strategies. We first define a set of continuous strategies which is parameterised by some values. Then, we define a function whose inputs are the parameters of a strategy, and whose output is the discounted sum of the returns observed when testing this strategy on an MDP drawn from the prior MDP distribution. Eventually, we use a function optimisation algorithm to optimise this function. Since the evaluations of this function are noisy (because the MDP is drawn randomly and the strategy is stochastic), we chose to use the [Sto-SOO algorithm](https://sequel.lille.inria.fr/Software/StoSOO).</sub>  
-<sub>7: This will be our **prior** distribution.</sub>  
-<sub>8: This will be our **test** distribution.</sub>  
-<sub>9: SLURM is a system which is suited to run many jobs through a network of different machines. You should ensure that each cluster provides the same amount of power in order to have relevant results. See [here](http://slurm.schedmd.com) for more information.</sub>
+<sub>3: An agent which makes random decisions with a probability of `e`, and which follows the policy of another agent else.</sub>  
+<sub>4: An agent which makes random decisions with a probability of `e`, and greedy decisions with respect to a model else.</sub>  
+<sub>5: An agent which makes its decisions randomly, where the probability to draw an action is proportional to its estimated quality. The quality of an action is estimated by a model.</sub>  
+<sub>6: This agent does not support multi-threading. It has been developed by A. Guez. Feel free to visit his [website](http://www.cs.mcgill.ca/~aguez/) and [repository](https://github.com/acguez/bamcp) for more information.</sub>  
+<sub>7: This is an experimental algorithm, which generalises the approach used in [OPPS-DS](http://orbi.ulg.ac.be/handle/2268/127985) to continuous sets of strategies. We first define a set of continuous strategies which is parameterised by some values. Then, we define a function whose inputs are the parameters of a strategy, and whose output is the discounted sum of the returns observed when testing this strategy on an MDP drawn from the prior MDP distribution. Eventually, we use a function optimisation algorithm to optimise this function. Since the evaluations of this function are noisy (because the MDP is drawn randomly and the strategy is stochastic), we chose to use the [Sto-SOO algorithm](https://sequel.lille.inria.fr/Software/StoSOO).</sub>  
+<sub>8: 
+<sub>9: This will be our **prior** distribution.</sub>  
+<sub>10: This will be our **test** distribution.</sub>  
+<sub>11: SLURM is a system which is suited to run many jobs through a network of different machines. You should ensure that each cluster provides the same amount of power in order to have relevant results. See [here](http://slurm.schedmd.com) for more information.</sub>
