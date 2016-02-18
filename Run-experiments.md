@@ -147,7 +147,15 @@ Consequently, in order to be able to define an `ANNAgent`, you will have to prov
 Everything is detailed in the command-line manual (or [here](https://github.com/mcastron/BBRL/blob/master/doc/command-line%20manual%20(BBRL-DDS).txt)).
 
 ### Generate Supervised Learning samples
-TODO
+If you want to use the ANN-BRL<sup>[2](#footnotes)</sup> algorithm in `BBRL-DDS`, you will need to generate a set of Supervised Learning samples before running the offline learning phase. This is achieved by the following command-line options:
+
+```bash
+./BBRL-DDS --sl_samples_generation \
+                   --n_mdps [...] --discount_factor [...] --horizon_limit [...] \
+                   --experiment --experiment_file [...] \
+                   --mdp_distribution [...] \
+                   --output "out_sl_samples.dat"             
+```
 
 # <a name="footnotes"></a>
 <sub>1: The number of simulations per MDP, the discount factor and the horizon limit.</sub>  
