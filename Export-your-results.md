@@ -18,7 +18,7 @@ A Latex report is generated in the process (`.pdf` file will be built automatica
                       --experiment_file [...] \
 ```
 
-It is also possible to list all agent fils and experiments files in two separated files. This option has been added not to be limited by the maximal number of parameters allowed for a single command.
+It is also possible to list all agent and experiments files in two separated files. This option has been added not to be limited by the maximal number of parameters allowed for a single command.
 
 For example, a file 'export-agent_files.txt' listing the list of agent files follows this structure:
 ```
