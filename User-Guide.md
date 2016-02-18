@@ -23,5 +23,6 @@ At this point, if you want to ensure everything is correctly installed, you can 
 
 # <a name="footnotes"></a>
 <sub>1: If `zlib` is not present on the machine, a version of `zlib` is automatically compiled and linked to BBRL.</sub>
+
 <sub>2: A customized version of `fann` is automatically compiled and linked to BBRL (modified from version 2.2.0).</sub>
 <sub>3: If it is not installed, you must add the flag `--no-pdf`.</sub>
